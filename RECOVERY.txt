@@ -1,0 +1,33 @@
+Catholic Readings API recovery
+Recovered: 2026-11-30
+Account: Greenberry (990cd3c99eee0081b454bbcc43d23a9d)
+Worker: catholic-readings-api
+URL: https://catholic-readings-api.app.greenberry.ie
+Workers URL: https://catholic-readings-api.greenberry.workers.dev
+Active deployed version: 747ef708-f831-44f6-8e40-ce2fcca3d333 (100%)
+Deployment date: 2026-09-16T11:19:23.504505Z
+
+Files:
+- src/index.js: exact deployed JavaScript bundle (450020 bytes).
+- recovered/script-response.bin: original multipart API download.
+- recovered/response-headers.json: headers for the original download.
+- recovered/settings.json: deployed compatibility settings and binding metadata.
+- recovered/deployments.json: deployment history returned by Cloudflare.
+
+The bundle contains the application code and bundled dependencies, with original
+module labels including src/auth.ts, src/scraper.ts, src/storage.ts, src/index.ts.
+The original TypeScript files, package manifest, lockfile, tests and migrations
+were not included in the deployed download. The bundle references index.js.map,
+but neither download endpoint returned that source map.
+
+Bindings:
+- READINGS_DB: D1 database 5f03751a-b1d8-45e2-885b-4b82d65385f7
+- API_KEYS: secret binding; its value is not returned by the settings API.
+Database contents were not exported. No deployment or remote settings were changed.
+
+Verification: JavaScript module syntax check passed.
+SHA256 src/index.js:
+a85b3a049ea62570c4753aa22972e7da6cd4380cba67d81a531a524e7fd35ef6
+
+API reference:
+https://developers.cloudflare.com/api/resources/workers/subresources/scripts/methods/get/

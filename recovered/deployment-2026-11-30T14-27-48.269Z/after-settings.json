@@ -1,0 +1,47 @@
+{
+  "result": {
+    "placement": {},
+    "compatibility_date": "2026-09-16",
+    "compatibility_flags": [
+      "nodejs_compat"
+    ],
+    "usage_model": "standard",
+    "tags": [],
+    "tail_consumers": [],
+    "logpush": false,
+    "observability": {
+      "enabled": true,
+      "head_sampling_rate": 1,
+      "redact_query_string": true,
+      "logs": {
+        "enabled": true,
+        "head_sampling_rate": 1,
+        "persist": true,
+        "invocation_logs": false
+      },
+      "traces": {
+        "enabled": false,
+        "persist": true,
+        "head_sampling_rate": 1
+      }
+    },
+    "annotations": {
+      "workers/triggered_by": "upload"
+    },
+    "bindings": [
+      {
+        "name": "API_KEYS",
+        "type": "secret_text"
+      },
+      {
+        "database_id": "5f03751a-b1d8-45e2-885b-4b82d65385f7",
+        "id": "5f03751a-b1d8-45e2-885b-4b82d65385f7",
+        "name": "READINGS_DB",
+        "type": "d1"
+      }
+    ]
+  },
+  "success": true,
+  "errors": [],
+  "messages": []
+}

@@ -1,0 +1,19 @@
+{
+  "api-version": "2026-10-01.epoch",
+  "cache-control": "no-cache, no-transform",
+  "cf-auditlog-id": "01a22cd0-532e-7d39-997e-2c84a6e12a66",
+  "cf-cache-status": "DYNAMIC",
+  "cf-entrypoint": "index.js",
+  "cf-handlers": "fetch,scheduled",
+  "cf-ray": "a62a782509e9be4d-DUB",
+  "connection": "keep-alive",
+  "content-type": "multipart/form-data; boundary=b2589e5993b2aae11c07e12910196a2eb53ff18904dd7134b3e1d3f8f8c2",
+  "date": "Mon, 30 Nov 2026 14:16:21 GMT",
+  "etag": "\"b461a907eb4d14c0b7508bc03ca863169825041149cb7359d21ecd283b6512e7\"",
+  "last-modified": "2026-09-16 11:19:29.605801 +0000 UTC",
+  "ratelimit": "\"default\";r=1199;t=1",
+  "ratelimit-policy": "\"default\";q=1200;w=300",
+  "server": "cloudflare",
+  "set-cookie": "__cf_bm=zAhNUHd5RxhOB1FLve2fiTIIGtK3iJ4xa73nV9Q7f.g-1796048180.00775-1.0.1.1-8CqGkizfUKCV0uwJlGfWPInrErAhjF1mIr60vEBo2_jfr_9W2ZMiQAtAhbGiyPEFEDYalZphtgb3R7bew0MK4mN97ArEasvAyOqHfV0pJrHypUw6gb13kFolLnzs75xf; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=api.cloudflare.com; Expires=Mon, 30 Nov 2026 14:46:21 GMT",
+  "transfer-encoding": "chunked"
+}

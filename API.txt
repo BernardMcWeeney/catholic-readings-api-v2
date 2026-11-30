@@ -1,0 +1,56 @@
+Liturgy.day endpoints
+
+Implemented locally; not yet deployed to Cloudflare.
+
+All routes require the existing ?api_key=YOUR_API_KEY parameter.
+Use the existing API origin: https://catholic-readings-api.app.greenberry.ie
+
+GET /api/v1/liturgy/day
+GET /api/v1/liturgy/week
+GET /api/v1/liturgy/rosary-days
+
+Append /YYYY-MM-DD to any route to request a specific date.
+Omitting the date uses today's date in Europe/Dublin, including daylight saving.
+
+Example:
+/api/v1/liturgy/day/2026-11-30?api_key=YOUR_API_KEY
+
+Successful response bodies match liturgy.day JSON exactly, without a content
+wrapper. day includes rosary-series. week includes rosary-week (days mapped to
+mysteries). rosary-days includes rosary-days (mysteries mapped to days).
+/api/v1/liturgy/rosary-week is an alias for rosary-days, matching the third
+upstream endpoint. Use /week when you want the rosary-week response property.
+
+Data is stored in the existing D1 content_items table by resource and requested
+date. No new database or schema migration is required. Existing authentication
+and endpoint/IP rate limits also protect these routes. No upstream call is made
+for unauthorized requests.
+
+The existing hourly cron (5 * * * *) checks today's three resources. Fresh data
+is reused for the rest of the Ireland calendar day, so normally each resource
+is fetched once daily. The first authorized request can populate missing data.
+The refresh lease and five-minute failure backoff are shared through D1.
+The daily cron refresh is independent of failures in the existing scraper.
+Explicit dates outside liturgy.day's supported range return its 400 error on
+an upstream attempt. A subsequent request during failure backoff returns 503
+when no cached data exists.
+
+X-Content-Updated-At records the last successful update.
+X-Content-Stale: true means upstream failed or another refresh is in progress;
+only data for the exact requested date can be served as fallback.
+No stored data for a failed request produces 503 with Retry-After: 300.
+
+Development:
+npm ci
+npm test
+npm run build
+
+The build is dist/index.js. Deployment must preserve existing API_KEYS secret,
+READINGS_DB binding, compatibility date 2026-09-16, nodejs_compat, custom domain,
+observability settings and cron schedule. The recovered folder preserves the
+original downloaded bundle and remote settings. No production changes have
+been made by this implementation.
+
+Runtime tests use a pinned Miniflare 5 beta because the stable npm tag's workerd
+binary predates the deployed Worker's compatibility date. These dependencies
+are development-only and are not bundled into the Worker.

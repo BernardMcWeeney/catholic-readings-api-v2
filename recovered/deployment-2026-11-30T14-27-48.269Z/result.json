@@ -1,0 +1,46 @@
+{
+  "result": {
+    "created_on": "2026-09-16T11:16:35.083695Z",
+    "modified_on": "2026-11-30T14:27:51.709593Z",
+    "id": "catholic-readings-api",
+    "tag": "355e5e26bffd424cb324b30fb6c3eb00",
+    "entry_point": "index.js",
+    "tags": [],
+    "deployment_id": "0a590295917442439835c93e658ee8d4",
+    "tail_consumers": [],
+    "logpush": false,
+    "observability": {
+      "enabled": true,
+      "head_sampling_rate": 1,
+      "redact_query_string": true,
+      "logs": {
+        "enabled": true,
+        "head_sampling_rate": 1,
+        "persist": true,
+        "invocation_logs": false
+      },
+      "traces": {
+        "enabled": false,
+        "persist": true,
+        "head_sampling_rate": 1
+      }
+    },
+    "has_assets": false,
+    "has_modules": true,
+    "etag": "3665e7e75875b4ca711ddf05f0d7a8067ca2fe847712a04c54dfb8cf6962b73e",
+    "handlers": [
+      "fetch",
+      "scheduled"
+    ],
+    "last_deployed_from": "api",
+    "compatibility_date": "2026-09-16",
+    "compatibility_flags": [
+      "nodejs_compat"
+    ],
+    "usage_model": "standard",
+    "startup_time_ms": 5
+  },
+  "success": true,
+  "errors": [],
+  "messages": []
+}
